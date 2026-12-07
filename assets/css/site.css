@@ -248,3 +248,13 @@ p { margin: 0; }
   .js .reveal { opacity: 0; translate: 0 18px; transition: opacity .6s ease, translate .6s ease; }
   .js .reveal.in { opacity: 1; translate: 0 0; }
 }
+
+/* --- videonun ses düğmesi (tarayıcılar yalnızca sessiz videoyu kendiliğinden oynatır) */
+.sound-btn { position: absolute; right: 18px; bottom: 22px; z-index: 2; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: #fff; border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(10, 12, 24, .62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.sound-btn svg { width: 22px; height: 22px; }
+.sound-btn .on { display: none; }
+.sound-btn[aria-pressed="true"] { background: var(--grad); color: #2a1208; border-color: transparent; }
+.sound-btn[aria-pressed="true"] .on { display: inline; }
+.sound-btn[aria-pressed="true"] .off { display: none; }

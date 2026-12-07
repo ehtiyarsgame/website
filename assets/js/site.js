@@ -59,3 +59,19 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   Array.prototype.forEach.call(items, function (el) { io.observe(el); });
 })();
+
+// Ses düğmesi: çerçevedeki videonun sesini açıp kapatır; açılınca baştan oynatır.
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sound]'), function (b) {
+    var v = b.parentNode.querySelector('video');
+    if (!v) return;
+    b.addEventListener('click', function () {
+      var on = v.muted;
+      v.muted = !on;
+      if (on) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      b.setAttribute('aria-pressed', String(on));
+      var en = document.documentElement.lang === 'en';
+      b.setAttribute('aria-label', on ? (en ? 'Sound off' : 'Sesi kapat') : (en ? 'Sound on' : 'Sesi aç'));
+    });
+  });
+})();
