@@ -103,8 +103,8 @@ const GAMES = [
   {
     id: 'essentia', name: 'Essentia', cls: 'es', icon: '/assets/games/essentia/icon.webp',
     feature: ['/assets/games/essentia/feature.webp', '/assets/games/essentia/feature.webp'],
-    // telefon çerçevesinde çerçevesiz oyun görüntüsü; aşağıdaki şeritte başlıklı mağaza görselleri
-    phone: ['/assets/games/essentia/tr/phone.webp', '/assets/games/essentia/en/phone.webp'],
+    // telefon çerçevesinde oynanış videosu (kapak: oyunun ana ekranı); aşağıdaki şeritte başlıklı mağaza görselleri
+    video: ['/assets/video/essentia-tr.mp4', '/assets/video/essentia-en.mp4', '/assets/games/essentia/tr/phone.webp', '/assets/games/essentia/en/phone.webp'],
     chip: t('Geliştiriliyor', 'In development'),
     tagline: t('Birleştir, yerleştir, savun.', 'Merge, place, defend.'),
     lead: t('Ateş, Su ve Hava ruhlarını çağır, birleştir ve Çekirdeği koru. Birleştirme ile kule savunması, tek elle oynanan bir oyunda.',
@@ -133,7 +133,6 @@ const GAMES = [
 ];
 
 function render(g) {
-  const phone = g.phone || g.shots[0];
   const body = g.body.map(([tag, v]) => {
     if (tag === 'ul') return `<ul>${v.map((li) => `<li${attr(li)}>${li.tr}</li>`).join('')}</ul>`;
     return `<${tag}${attr(v)}>${v.tr}</${tag}>`;
@@ -141,7 +140,7 @@ function render(g) {
   const shots = g.shots.map(([tr, en], i) => `<img src="${tr}"${en !== tr ? ` data-src-en="${en}"` : ''} alt="${g.name} ekran görüntüsü ${i + 1}" data-alt-en="${g.name} screenshot ${i + 1}" loading="lazy">`).join('\n        ');
   const media = g.video
     ? `<div class="phone tilt"><div class="screen"><video autoplay muted loop playsinline preload="metadata" src="${g.video[0]}" data-src-en="${g.video[1]}" poster="${g.video[2]}" data-poster-en="${g.video[3]}" aria-label="${g.name} oynanış videosu"></video></div><button class="sound-btn" type="button" data-sound aria-pressed="false" aria-label="Sesi aç" data-label-en="Sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="on" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>`
-    : `<div class="phone tilt"><div class="screen"><img src="${phone[0]}"${phone[1] !== phone[0] ? ` data-src-en="${phone[1]}"` : ''} alt="${g.name}"></div></div>`;
+    : `<div class="phone tilt"><div class="screen"><img src="${g.shots[0][0]}"${g.shots[0][1] !== g.shots[0][0] ? ` data-src-en="${g.shots[0][1]}"` : ''} alt="${g.name}"></div></div>`;
   const store = g.cls === 'gp' || g.cls === 'es' ? '' : `<span class="store-badge" aria-disabled="true">${PLAY}<span><small data-en="COMING SOON TO">YAKINDA</small><b>Google Play</b></span></span>`;
   return `<!doctype html>
 <html lang="tr">

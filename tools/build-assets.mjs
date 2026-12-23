@@ -59,12 +59,13 @@ for (const s of ['shot-1-menu', 'shot-2-t045', 'shot-3-t070', 'shot-5-pilots']) 
   webp(`galaxypaws/docs/store/graphics/${s}.png`, `games/galaxy-paws/${s}.webp`, 540);
 }
 
-// --- Essentia (test-games/elemental-merge-td; görselleri kendi deposunda tools/store/gorsel.js üretir)
+// --- Essentia (test-games/elemental-merge-td; görselleri ve videoyu kendi deposunda tools/store/gorsel.js ve video.js üretir)
 const ES = 'test-games/elemental-merge-td/store/gorsel';
 webp(`${ES}/simge-512.png`, 'games/essentia/icon.webp', 256, 90);
 webp(`${ES}/tanitim-1024x500.jpg`, 'games/essentia/feature.webp', 1024);
 for (const lang of ['tr', 'en']) {
   const src = lang === 'en' ? `${ES}/en` : ES;
+  copy(`${ES}/../video/essentia-${lang}.mp4`, `video/essentia-${lang}.mp4`);
   webp(`${src}/ham-lobi.jpg`, `games/essentia/${lang}/phone.webp`, 640);
   for (const n of [1, 2, 3, 4, 5, 6, 7]) webp(`${src}/ekran-${n}.jpg`, `games/essentia/${lang}/shot-${n}.webp`, 540);
 }
