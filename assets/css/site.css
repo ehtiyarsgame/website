@@ -26,6 +26,7 @@
   --gg: #ffb547;  /* Glassgrain: kum */
   --lt: #6fe3c3;  /* Lifetide: deniz */
   --gp: #ff7ac8;  /* Galaxy Paws: şeker */
+  --es: #6db6ff;  /* Essentia: öz suyu */
   --radius: 22px;
   --wrap: 1160px;
   --font: 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
@@ -81,6 +82,7 @@ p { margin: 0; }
 .chip-gg { color: var(--gg); background: rgba(255, 181, 71, .08); }
 .chip-lt { color: var(--lt); background: rgba(111, 227, 195, .08); }
 .chip-gp { color: var(--gp); background: rgba(255, 122, 200, .08); }
+.chip-es { color: var(--es); background: rgba(109, 182, 255, .08); }
 
 /* --- üst çubuk */
 .top { position: sticky; top: 0; z-index: 30; background: rgba(10, 12, 24, .72);
@@ -138,8 +140,8 @@ p { margin: 0; }
 @media (max-width: 900px) { .float-icon { width: 58px; height: 58px; } }
 
 /* --- oyun kartları */
-.games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-@media (max-width: 980px) { .games { grid-template-columns: 1fr; max-width: 560px; } }
+.games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+@media (max-width: 760px) { .games { grid-template-columns: 1fr; max-width: 560px; } }
 .game { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit;
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
@@ -147,6 +149,7 @@ p { margin: 0; }
 .game.gg:hover { border-color: rgba(255, 181, 71, .5); }
 .game.lt:hover { border-color: rgba(111, 227, 195, .5); }
 .game.gp:hover { border-color: rgba(255, 122, 200, .5); }
+.game.es:hover { border-color: rgba(109, 182, 255, .5); }
 .game .art { aspect-ratio: 1024 / 500; width: 100%; object-fit: cover; }
 .game .body { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 24px; flex: 1; }
 .game .title { display: flex; align-items: center; gap: 12px; }
@@ -155,7 +158,7 @@ p { margin: 0; }
 .game .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
 .game .tags span { font-size: 13px; font-weight: 800; color: var(--muted); padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, .04); }
 .game .more { font-weight: 900; font-size: 15px; display: inline-flex; gap: 6px; align-items: center; }
-.game.gg .more { color: var(--gg); } .game.lt .more { color: var(--lt); } .game.gp .more { color: var(--gp); }
+.game.gg .more { color: var(--gg); } .game.lt .more { color: var(--lt); } .game.gp .more { color: var(--gp); } .game.es .more { color: var(--es); }
 
 /* --- öne çıkan oyun bandı */
 .spot { background: linear-gradient(180deg, transparent, rgba(255, 181, 71, .05) 30%, rgba(42, 25, 15, .55)); }

@@ -100,9 +100,40 @@ const GAMES = [
     ],
     privacy: 'https://ehtiyarsgame.github.io/privacy/',
   },
+  {
+    id: 'essentia', name: 'Essentia', cls: 'es', icon: '/assets/games/essentia/icon.webp',
+    feature: ['/assets/games/essentia/feature.webp', '/assets/games/essentia/feature.webp'],
+    // telefon çerçevesinde çerçevesiz oyun görüntüsü; aşağıdaki şeritte başlıklı mağaza görselleri
+    phone: ['/assets/games/essentia/tr/phone.webp', '/assets/games/essentia/en/phone.webp'],
+    chip: t('Geliştiriliyor', 'In development'),
+    tagline: t('Birleştir, yerleştir, savun.', 'Merge, place, defend.'),
+    lead: t('Ateş, Su ve Hava ruhlarını çağır, birleştir ve Çekirdeği koru. Birleştirme ile kule savunması, tek elle oynanan bir oyunda.',
+      'Summon Fire, Water and Air spirits, merge them and protect the Core. Merging meets tower defense in a game you play with one hand.'),
+    facts: [t('Tür: <b>Strateji</b>', 'Genre: <b>Strategy</b>'), t('<b>83</b> ruh', '<b>83</b> spirits'), t('<b>30</b> bölüm', '<b>30</b> stages'),
+      t('Reklam: <b>yok</b>', 'Ads: <b>none</b>'), t('İnternet: <b>gerekmez</b>', 'Internet: <b>not needed</b>'), t('Dil: <b>Türkçe, İngilizce</b>', 'Languages: <b>Turkish, English</b>')],
+    shots: [1, 2, 3, 4, 5, 6, 7].map((n) => [`/assets/games/essentia/tr/shot-${n}.webp`, `/assets/games/essentia/en/shot-${n}.webp`]),
+    body: [
+      ['p', t('İki aynı ruh daha güçlü bir ruha dönüşür. Farklı elementler birleşince yepyeni ruhlar doğar: Ateş ile Su Buhar olur, Su ile Hava Buz olur.',
+        'Two matching spirits become a stronger one. Merge different elements and brand-new spirits appear: Fire and Water make Steam, Water and Air make Ice.')],
+      ['p', t('Elementler düşmanın üstünde de tepkimeye girer: önce ıslat, sonra yak! Ruhunu nereye koyduğun savaşın sonucunu değiştirir.',
+        'Elements react on enemies too: soak them, then burn them! Where you place a spirit changes the battle.')],
+      ['h2', t('Seni neler bekliyor?', "What's inside?")],
+      ['ul', [
+        t('<b>Altı element.</b> Ateş, Su ve Hava ile başlarsın; Toprak, Eter ve Işık uyuyor. Sınavlarını geç, onları uyandır.', '<b>Six elements.</b> You start with Fire, Water and Air; Earth, Aether and Light are asleep. Pass their trials to wake them.'),
+        t('<b>Sefer.</b> 3 ada, 30 bölüm, 90 yıldız.', '<b>A campaign.</b> 3 isles, 30 stages, 90 stars.'),
+        t("<b>Boss'lar.</b> Her birinin güçlü ve zayıf olduğu elementler var. Yenersen oyunun kuralını değiştiren bir Efsane kart seçersin.", '<b>Bosses.</b> Each is strong against some elements and weak to others. Win, and you pick a Legend card that changes the rules.'),
+        t('<b>Öz Ağacı.</b> Açtığın her düğüm bütün savaşlarda geçerli.', '<b>The Essence Tree.</b> Every node you open counts in every battle.'),
+        t('<b>Kaldığın yerden.</b> Savaşın ortasında çıksan da oyun seni bekler.', '<b>Pick up where you left off.</b> Leave in the middle of a battle and it waits for you.'),
+      ]],
+      ['p', t('Reklam yok, satın alma yok, hesap yok. Essentia hâlâ geliştiriliyor; hazır olduğunda burada ve Instagram\'da duyuracağız.',
+        "No ads, no purchases, no account. Essentia is still in development; we'll announce it here and on Instagram when it is ready.")],
+    ],
+    privacy: 'https://ehtiyarsgame.github.io/essentia/privacy.html',
+  },
 ];
 
 function render(g) {
+  const phone = g.phone || g.shots[0];
   const body = g.body.map(([tag, v]) => {
     if (tag === 'ul') return `<ul>${v.map((li) => `<li${attr(li)}>${li.tr}</li>`).join('')}</ul>`;
     return `<${tag}${attr(v)}>${v.tr}</${tag}>`;
@@ -110,8 +141,8 @@ function render(g) {
   const shots = g.shots.map(([tr, en], i) => `<img src="${tr}"${en !== tr ? ` data-src-en="${en}"` : ''} alt="${g.name} ekran görüntüsü ${i + 1}" data-alt-en="${g.name} screenshot ${i + 1}" loading="lazy">`).join('\n        ');
   const media = g.video
     ? `<div class="phone tilt"><div class="screen"><video autoplay muted loop playsinline preload="metadata" src="${g.video[0]}" data-src-en="${g.video[1]}" poster="${g.video[2]}" data-poster-en="${g.video[3]}" aria-label="${g.name} oynanış videosu"></video></div><button class="sound-btn" type="button" data-sound aria-pressed="false" aria-label="Sesi aç" data-label-en="Sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="on" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>`
-    : `<div class="phone tilt"><div class="screen"><img src="${g.shots[0][0]}"${g.shots[0][1] !== g.shots[0][0] ? ` data-src-en="${g.shots[0][1]}"` : ''} alt="${g.name}"></div></div>`;
-  const store = g.cls === 'gp' ? '' : `<span class="store-badge" aria-disabled="true">${PLAY}<span><small data-en="COMING SOON TO">YAKINDA</small><b>Google Play</b></span></span>`;
+    : `<div class="phone tilt"><div class="screen"><img src="${phone[0]}"${phone[1] !== phone[0] ? ` data-src-en="${phone[1]}"` : ''} alt="${g.name}"></div></div>`;
+  const store = g.cls === 'gp' || g.cls === 'es' ? '' : `<span class="store-badge" aria-disabled="true">${PLAY}<span><small data-en="COMING SOON TO">YAKINDA</small><b>Google Play</b></span></span>`;
   return `<!doctype html>
 <html lang="tr">
 <head>
