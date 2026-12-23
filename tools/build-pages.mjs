@@ -52,6 +52,8 @@ const GAMES = [
   {
     id: 'lifetide', name: 'Lifetide', cls: 'lt', icon: '/assets/games/lifetide/icon.webp',
     feature: ['/assets/games/lifetide/feature-tr.webp', '/assets/games/lifetide/feature-en.webp'],
+    // oynanış videosu: tools/lifetide-video.cjs (oyunun kendisinden çekilir); kapak: oyunun açılış ekranı
+    video: ['/assets/video/lifetide-tr.mp4', '/assets/video/lifetide-en.mp4', '/assets/games/lifetide/tr/1-title.webp', '/assets/games/lifetide/en/1-title.webp'],
     chip: t('Kapalı testte', 'In closed testing'),
     tagline: t('Bir ömür, binlerce karar.', 'One life, a thousand choices.'),
     lead: t('Düğmelere basmakla yetinmediğin, hayatını gerçekten oynadığın bir hayat simülasyonu.',
