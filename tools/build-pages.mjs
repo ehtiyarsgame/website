@@ -103,17 +103,17 @@ const GAMES = [
     privacy: 'https://ehtiyarsgame.github.io/privacy/',
   },
   {
-    id: 'essentia', name: 'Essentia', cls: 'es', icon: '/assets/games/essentia/icon.webp',
-    feature: ['/assets/games/essentia/feature.webp', '/assets/games/essentia/feature.webp'],
+    id: 'elemori', name: 'Elemori', cls: 'es', icon: '/assets/games/elemori/icon.webp',
+    feature: ['/assets/games/elemori/feature.webp', '/assets/games/elemori/feature.webp'],
     // telefon çerçevesinde oynanış videosu (kapak: oyunun ana ekranı); aşağıdaki şeritte başlıklı mağaza görselleri
-    video: ['/assets/video/essentia-tr.mp4', '/assets/video/essentia-en.mp4', '/assets/games/essentia/tr/phone.webp', '/assets/games/essentia/en/phone.webp'],
+    video: ['/assets/video/elemori-tr.mp4', '/assets/video/elemori-en.mp4', '/assets/games/elemori/tr/phone.webp', '/assets/games/elemori/en/phone.webp'],
     chip: t('Geliştiriliyor', 'In development'),
     tagline: t('Birleştir, yerleştir, savun.', 'Merge, place, defend.'),
     lead: t('Ateş, Su ve Hava ruhlarını çağır, birleştir ve Çekirdeği koru. Birleştirme ile kule savunması, tek elle oynanan bir oyunda.',
       'Summon Fire, Water and Air spirits, merge them and protect the Core. Merging meets tower defense in a game you play with one hand.'),
     facts: [t('Tür: <b>Strateji</b>', 'Genre: <b>Strategy</b>'), t('<b>83</b> ruh', '<b>83</b> spirits'), t('<b>30</b> bölüm', '<b>30</b> stages'),
       t('Reklam: <b>yok</b>', 'Ads: <b>none</b>'), t('İnternet: <b>gerekmez</b>', 'Internet: <b>not needed</b>'), t('Dil: <b>Türkçe, İngilizce</b>', 'Languages: <b>Turkish, English</b>')],
-    shots: [1, 2, 3, 4, 5, 6, 7].map((n) => [`/assets/games/essentia/tr/shot-${n}.webp`, `/assets/games/essentia/en/shot-${n}.webp`]),
+    shots: [1, 2, 3, 4, 5, 6, 7].map((n) => [`/assets/games/elemori/tr/shot-${n}.webp`, `/assets/games/elemori/en/shot-${n}.webp`]),
     body: [
       ['p', t('İki aynı ruh daha güçlü bir ruha dönüşür. Farklı elementler birleşince yepyeni ruhlar doğar: Ateş ile Su Buhar olur, Su ile Hava Buz olur.',
         'Two matching spirits become a stronger one. Merge different elements and brand-new spirits appear: Fire and Water make Steam, Water and Air make Ice.')],
@@ -127,10 +127,10 @@ const GAMES = [
         t('<b>Öz Ağacı.</b> Açtığın her düğüm bütün savaşlarda geçerli.', '<b>The Essence Tree.</b> Every node you open counts in every battle.'),
         t('<b>Kaldığın yerden.</b> Savaşın ortasında çıksan da oyun seni bekler.', '<b>Pick up where you left off.</b> Leave in the middle of a battle and it waits for you.'),
       ]],
-      ['p', t('Reklam yok, satın alma yok, hesap yok. Essentia hâlâ geliştiriliyor; hazır olduğunda burada ve Instagram\'da duyuracağız.',
-        "No ads, no purchases, no account. Essentia is still in development; we'll announce it here and on Instagram when it is ready.")],
+      ['p', t('Reklam yok, satın alma yok, hesap yok. Elemori hâlâ geliştiriliyor; hazır olduğunda burada ve Instagram\'da duyuracağız.',
+        "No ads, no purchases, no account. Elemori is still in development; we'll announce it here and on Instagram when it is ready.")],
     ],
-    privacy: 'https://ehtiyarsgame.github.io/essentia/privacy.html',
+    privacy: 'https://ehtiyarsgame.github.io/elemori/privacy.html',
   },
 ];
 
